@@ -9,24 +9,46 @@ instrumentation code to every function, runs the program and saves:
 
 Project for Software Performance Evaluation (CSE433), Ain Shams University.
 
-## What you need
+## Install
 
-Linux, Python 3, `gcc` and `g++`. No Python packages. The tests and the
-evaluation also use `gprof`. On Ubuntu:
+You need Python 3, `gcc`, `g++` and `gprof`. No Python packages.
+We used Ubuntu 24.04, Python 3.12 and gcc 13.3.
 
+### Linux (Ubuntu)
+
+    sudo apt update
     sudo apt install python3 gcc g++ binutils git
 
-We used Ubuntu 24.04, Python 3.12 and gcc 13.3.
+### Windows 10 or 11
+
+Use WSL, which runs Ubuntu inside Windows.
+
+1. Open **PowerShell as administrator** and run:
+
+       wsl --install
+
+2. Restart the computer, then open **Ubuntu** from the Start menu. The first time,
+   it asks you to choose a user name and password.
+3. In the Ubuntu window, run the two Linux commands above.
+
+Run all the commands below in the Ubuntu window too, not in PowerShell.
+
+- To see the results in Windows, run `explorer.exe outputs` inside the project folder.
+- Your Windows files are under `/mnt/c`. For example, `C:\Users\Ali\test.c` is
+  `/mnt/c/Users/Ali/test.c`.
 
 ## Repeat our work
 
     git clone https://github.com/seif-elden/path-profiler.git
     cd path-profiler
-    ./run_all.sh
+    bash run_all.sh
 
 This creates the inputs, runs the tests, runs the examples and measures the
-overhead. It takes under a minute. Frequencies will be the same as ours. Times
+overhead. It takes about 30 seconds. Frequencies will be the same as ours. Times
 depend on the computer.
+
+If you have the zip file instead, unzip it and run `bash run_all.sh` inside the
+`path-profiler` folder.
 
 ## Measure your own program
 

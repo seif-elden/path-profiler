@@ -1,0 +1,2 @@
+# keep Linux line endings, also when cloned with Git for Windows
+* text=auto eol=lf
