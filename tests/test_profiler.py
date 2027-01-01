@@ -153,6 +153,22 @@ class ProfilerTest(unittest.TestCase):
         with self.assertRaisesRegex(InstrumentError, "a calls b calls a"):
             instrument("void b(); void a() { b(); } void b() { a(); } int main() { a(); }")
 
+    def test_overloading_is_refused(self):
+        with self.assertRaisesRegex(InstrumentError, "a is defined twice"):
+            instrument("int a(int x) {} int a(double x) {} int main() { a(1); }")
+
+    def test_hidden_call_stops_with_a_message(self):
+        source = self.file("test.c", '''
+            #define SQ(x) square(x)
+            int square(int x) { return x * x; }
+            int main(void) { return SQ(0); }''')
+        run = subprocess.run([sys.executable, os.path.join(ROOT, "profiler.py"),
+                              source, "--out", self.file("out")],
+                             capture_output=True, text=True)
+        self.assertNotEqual(run.returncode, 0)
+        self.assertIn("square was called from main, but that call was not found",
+                      run.stderr)
+
 
 if __name__ == "__main__":
     unittest.main()

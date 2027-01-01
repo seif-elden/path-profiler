@@ -11,8 +11,12 @@ Project for Software Performance Evaluation (CSE433), Ain Shams University.
 
 ## What you need
 
-Linux, Python 3.8 or newer, `gcc` and `g++`. No Python packages.
-The tests also use `gprof` (part of binutils).
+Linux, Python 3, `gcc` and `g++`. No Python packages. The tests and the
+evaluation also use `gprof`. On Ubuntu:
+
+    sudo apt install python3 gcc g++ binutils git
+
+We used Ubuntu 24.04, Python 3.12 and gcc 13.3.
 
 ## Repeat our work
 
@@ -35,6 +39,60 @@ depend on the computer.
 | `--cflags "-O2 -lm"` | extra compiler options |
 | `--no-log` | only the path profile, for programs with millions of calls |
 
+The results are printed and also saved in the `--out` folder:
+
+| File | What is inside |
+|---|---|
+| `path_profile.txt` | path number, frequency, time and path |
+| `event_log.txt` | time, Start or End, function, caller |
+| `report.txt` | the summary |
+| `instrumented.c` / `.cpp` | the source after our code was added |
+| `program_output.txt` | what the program itself printed |
+| `input.txt` | a copy of the input, if there was one |
+
+## Example
+
+    python3 profiler.py examples/sheet3.cpp --input inputs/sheet3.txt --out outputs/sheet3
+
+The last part of the report:
+
+```
+3. CALL TREE (frequency and inclusive time)
+main             x1         0.000355 s
+|-- square       x148       0.000010 s
+|-- cube         x99        0.000002 s
+|-- f1           x49        0.000051 s
+|   |-- square   x245       0.000013 s
+|   `-- cube     x245       0.000009 s
+`-- f2           x43        0.000058 s
+    |-- square   x215       0.000006 s
+    `-- cube     x430       0.000014 s
+
+4. RESULT
+Hot path:         main -> f2 -> cube
+Slowest function: main  (65.7% of the time is inside it)
+Most used path:   main -> f2 -> cube  (frequency 430)
+```
+
+The first lines of the event log:
+
+```
+Time(s)        Event  Function             Caller
+0.000000100    Start  main                 -
+0.000011991    Start  square               main
+0.000012029    End    square               main
+0.000017665    Start  cube                 main
+0.000017700    End    cube                 main
+```
+
+The full results are in [`outputs/sheet3`](outputs/sheet3).
+
+| Example | What it shows |
+|---|---|
+| `examples/sheet3.cpp` | the course example, with known path counts to compare with |
+| `examples/lecture.c` | the timed example from the lecture, with known times |
+| `examples/grades.c` | finding the slow function in a program that reads a file |
+
 ## How it works
 
 1. `src/instrument.py` reads the source and finds which function calls which.
@@ -48,15 +106,16 @@ depend on the computer.
 
 ## Files
 
-| | |
+| File or folder | What it is |
 |---|---|
 | `profiler.py` | the program to run |
 | `src/` | the instrumentation code, the instrumenter and the analysis |
 | `examples/` | the C/C++ programs we measured |
 | `make_inputs.py`, `inputs/` | input generator and the input text files |
 | `outputs/` | our results, including the instrumented source of each example |
-| `evaluate.py` | overhead: original, gprof and our profiler |
-| `tests/` | automatic checks |
+| `evaluate.py` | measures the overhead: original, gprof and our profiler. Writes `outputs/evaluation.txt` |
+| `tests/` | automatic checks: `python3 tests/test_profiler.py` |
+| `run_all.sh` | runs all of the above |
 
 ## Limits
 
