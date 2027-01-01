@@ -10,6 +10,7 @@ import subprocess
 import sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
+EXE = ".exe" if os.name == "nt" else ""      # nt = Windows
 sys.path.insert(0, os.path.join(HERE, "src"))
 from analyze import make_report
 from instrument import InstrumentError, instrument
@@ -20,12 +21,13 @@ def main():
     ap.add_argument("source", help="the C or C++ file to measure")
     ap.add_argument("--input", help="text file given to the program as its input")
     ap.add_argument("--out", default="outputs/run", help="folder for the results")
-    ap.add_argument("--cflags", default="", help="extra compiler options, e.g. '-O2 -lm'")
+    ap.add_argument("--cflags", default="", help="extra compiler options, e.g. --cflags='-O2 -lm'")
     ap.add_argument("--no-log", action="store_true",
                     help="only write path_profile.txt (for very long runs)")
     args = ap.parse_args()
 
-    with open(args.source) as f:
+    # utf-8 so that comments in any language are kept as they are
+    with open(args.source, encoding="utf-8", errors="surrogateescape") as f:
         source = f.read()
     try:
         new_source, _, paths, _ = instrument(source)
@@ -39,10 +41,12 @@ def main():
 
     ext = os.path.splitext(args.source)[1]
     new_file = os.path.join(args.out, "instrumented" + ext)
-    with open(new_file, "w") as f:
+    with open(new_file, "w", encoding="utf-8", errors="surrogateescape") as f:
         f.write(new_source)
-    program = os.path.abspath(os.path.join(args.out, "program"))
+    program = os.path.abspath(os.path.join(args.out, "program" + EXE))
     compiler = "gcc" if ext == ".c" else "g++"
+    if not shutil.which(compiler):
+        sys.exit(f"{compiler} was not found. See the Install part of README.md")
     build = [compiler, new_file, "-I", os.path.join(HERE, "src"),
              "-I", os.path.dirname(os.path.abspath(args.source)),
              "-o", program] + args.cflags.split()

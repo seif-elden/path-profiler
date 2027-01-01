@@ -9,6 +9,7 @@ import unittest
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
+EXE = ".exe" if os.name == "nt" else ""      # nt = Windows
 sys.path.insert(0, os.path.join(ROOT, "src"))
 sys.path.insert(0, ROOT)
 from analyze import per_call, per_function, read_event_log, read_path_profile, replay
@@ -85,7 +86,7 @@ class ProfilerTest(unittest.TestCase):
     def test_same_calls_as_gprof(self):
         text = self.file("in", grades(300))
         result = per_function(self.profile(self.example("grades.c"), text))
-        program = self.file("g")
+        program = self.file("g" + EXE)
         subprocess.run(["gcc", "-pg", "-no-pie", self.example("grades.c"),
                         "-o", program], check=True)
         with open(text) as f:
@@ -102,7 +103,7 @@ class ProfilerTest(unittest.TestCase):
     def test_program_output_does_not_change(self):
         text = self.file("in", grades(50))
         self.profile(self.example("grades.c"), text)
-        program = self.file("plain")
+        program = self.file("plain" + EXE)
         subprocess.run(["gcc", self.example("grades.c"), "-o", program], check=True)
         with open(text) as f:
             plain = subprocess.run([program], stdin=f, capture_output=True).stdout

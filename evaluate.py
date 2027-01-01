@@ -11,6 +11,7 @@ import tempfile
 import time
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
+EXE = ".exe" if os.name == "nt" else ""      # nt = Windows
 sys.path.insert(0, os.path.join(ROOT, "src"))
 from analyze import read_path_profile
 from instrument import instrument
@@ -29,7 +30,7 @@ def main():
         new_source = os.path.join(temp, "new.c")
         with open(source) as f, open(new_source, "w") as out:
             out.write(instrument(f.read())[0])
-        plain, gprof, ours = (os.path.join(temp, n) for n in ("plain", "gprof", "ours"))
+        plain, gprof, ours = (os.path.join(temp, n + EXE) for n in ("plain", "gprof", "ours"))
         subprocess.run(["gcc", source, "-o", plain], check=True)
         subprocess.run(["gcc", "-pg", source, "-o", gprof], check=True)
         subprocess.run(["gcc", new_source, "-I", os.path.join(ROOT, "src"),

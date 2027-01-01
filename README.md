@@ -9,56 +9,53 @@ instrumentation code to every function, runs the program and saves:
 
 Project for Software Performance Evaluation (CSE433), Ain Shams University.
 
+It works on **Windows** and **Linux**.
+
 ## Install
 
 You need Python 3, `gcc`, `g++` and `gprof`. No Python packages.
-We used Ubuntu 24.04, Python 3.12 and gcc 13.3.
+
+### Windows 10 or 11
+
+Open PowerShell and run these one by one:
+
+    winget install Python.Python.3.13
+    winget install BrechtSanders.WinLibs.POSIX.UCRT
+    winget install Git.Git
+
+The second one is MinGW, which gives Windows `gcc`, `g++` and `gprof`.
+Then **close PowerShell and open it again**, so that it finds the new programs.
+To check, `python --version` and `gcc --version` should both print a version.
 
 ### Linux (Ubuntu)
 
     sudo apt update
     sudo apt install python3 gcc g++ binutils git
 
-### Windows 10 or 11
-
-Use WSL, which runs Ubuntu inside Windows.
-
-1. Open **PowerShell as administrator** and run:
-
-       wsl --install
-
-2. Restart the computer, then open **Ubuntu** from the Start menu. The first time,
-   it asks you to choose a user name and password.
-3. In the Ubuntu window, run the two Linux commands above.
-
-Run all the commands below in the Ubuntu window too, not in PowerShell.
-
-- To see the results in Windows, run `explorer.exe outputs` inside the project folder.
-- Your Windows files are under `/mnt/c`. For example, `C:\Users\Ali\test.c` is
-  `/mnt/c/Users/Ali/test.c`.
-
 ## Repeat our work
 
     git clone https://github.com/seif-elden/path-profiler.git
     cd path-profiler
-    bash run_all.sh
+    python run_all.py
+
+On Linux write `python3` instead of `python`, here and in all the commands below.
+
+If you have the zip file instead, unzip it, open a terminal inside the
+`path-profiler` folder and run the last command.
 
 This creates the inputs, runs the tests, runs the examples and measures the
-overhead. It takes about 30 seconds. Frequencies will be the same as ours. Times
+overhead. It takes about a minute. Frequencies will be the same as ours. Times
 depend on the computer.
-
-If you have the zip file instead, unzip it and run `bash run_all.sh` inside the
-`path-profiler` folder.
 
 ## Measure your own program
 
-    python3 profiler.py myprogram.c --input myinput.txt --out outputs/myprogram
+    python profiler.py myprogram.c --input myinput.txt --out outputs/myprogram
 
 | Option | Meaning |
 |---|---|
 | `--input FILE` | text file given to the program as its keyboard input |
 | `--out FOLDER` | where to put the results |
-| `--cflags "-O2 -lm"` | extra compiler options |
+| `--cflags="-O2 -lm"` | extra compiler options |
 | `--no-log` | only the path profile, for programs with millions of calls |
 
 The results are printed and also saved in the `--out` folder:
@@ -74,7 +71,7 @@ The results are printed and also saved in the `--out` folder:
 
 ## Example
 
-    python3 profiler.py examples/sheet3.cpp --input inputs/sheet3.txt --out outputs/sheet3
+    python profiler.py examples/sheet3.cpp --input inputs/sheet3.txt --out outputs/sheet3
 
 The last part of the report:
 
@@ -136,8 +133,8 @@ The full results are in [`outputs/sheet3`](outputs/sheet3).
 | `make_inputs.py`, `inputs/` | input generator and the input text files |
 | `outputs/` | our results, including the instrumented source of each example |
 | `evaluate.py` | measures the overhead: original, gprof and our profiler. Writes `outputs/evaluation.txt` |
-| `tests/` | automatic checks: `python3 tests/test_profiler.py` |
-| `run_all.sh` | runs all of the above |
+| `tests/` | automatic checks: `python tests/test_profiler.py` |
+| `run_all.py` | runs all of the above |
 
 ## Limits
 
