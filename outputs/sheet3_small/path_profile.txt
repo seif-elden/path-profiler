@@ -1,0 +1,10 @@
+r     frequency    inclusive(s)     exclusive(s)     path
+0     1            0.000175449      0.000055354      main
+1     20           0.000000512      0.000000512      main calls square
+2     10           0.000000245      0.000000245      main calls cube
+3     49           0.000050230      0.000029701      main calls f1
+4     245          0.000009212      0.000009212      main calls f1 calls square
+5     245          0.000011317      0.000011317      main calls f1 calls cube
+6     43           0.000069108      0.000044842      main calls f2
+7     215          0.000006948      0.000006948      main calls f2 calls square
+8     430          0.000017318      0.000017318      main calls f2 calls cube

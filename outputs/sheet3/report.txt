@@ -1,0 +1,35 @@
+1. WHO CALLED WHOM
+caller               callee               frequency
+main                 square               148
+main                 cube                 99
+main                 f1                   49
+f1                   square               245
+f1                   cube                 245
+main                 f2                   43
+f2                   square               215
+f2                   cube                 430
+
+2. TIME PER FUNCTION (slowest first)
+function             calls      inclusive(s)   exclusive(s)   exclusive %
+main                 1          0.000355       0.000233       65.7
+f2                   43         0.000058       0.000038       10.6
+f1                   49         0.000051       0.000030       8.4
+square               608        0.000029       0.000029       8.2
+cube                 774        0.000025       0.000025       7.0
+
+3. CALL TREE (frequency and inclusive time)
+main             x1         0.000355 s
+|-- square       x148       0.000010 s
+|-- cube         x99        0.000002 s
+|-- f1           x49        0.000051 s
+|   |-- square   x245       0.000013 s
+|   `-- cube     x245       0.000009 s
+`-- f2           x43        0.000058 s
+    |-- square   x215       0.000006 s
+    `-- cube     x430       0.000014 s
+
+4. RESULT
+Hot path:         main -> f2 -> cube
+Slowest function: main  (65.7% of the time is inside it)
+Most used path:   main -> f2 -> cube  (frequency 430)
+Check: the event log and the path profile agree.

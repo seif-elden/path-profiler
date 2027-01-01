@@ -1,0 +1,40 @@
+1. WHO CALLED WHOM
+caller               callee               frequency
+main                 read_students        1
+read_students        average              100
+main                 sort_students        1
+sort_students        swap                 2576
+main                 print_students       1
+print_students       letter               100
+main                 print_summary        1
+print_summary        letter               100
+print_summary        average              1
+
+2. TIME PER FUNCTION (slowest first)
+function             calls      inclusive(s)   exclusive(s)   exclusive %
+sort_students        1          0.000316       0.000185       40.3
+swap                 2576       0.000131       0.000131       28.6
+read_students        1          0.000067       0.000062       13.6
+print_students       1          0.000061       0.000055       12.0
+letter               200        0.000009       0.000009       1.9
+print_summary        1          0.000012       0.000009       1.9
+average              101        0.000005       0.000005       1.1
+main                 1          0.000459       0.000003       0.6
+
+3. CALL TREE (frequency and inclusive time)
+main                 x1         0.000459 s
+|-- read_students    x1         0.000067 s
+|   `-- average      x100       0.000005 s
+|-- sort_students    x1         0.000316 s
+|   `-- swap         x2576      0.000131 s
+|-- print_students   x1         0.000061 s
+|   `-- letter       x100       0.000006 s
+`-- print_summary    x1         0.000012 s
+    |-- letter       x100       0.000003 s
+    `-- average      x1         0.000000 s
+
+4. RESULT
+Hot path:         main -> sort_students -> swap
+Slowest function: sort_students  (40.3% of the time is inside it)
+Most used path:   main -> sort_students -> swap  (frequency 2576)
+Check: the event log and the path profile agree.

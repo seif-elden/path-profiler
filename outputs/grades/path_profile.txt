@@ -1,0 +1,11 @@
+r     frequency    inclusive(s)     exclusive(s)     path
+0     1            0.000458801      0.000002594      main
+1     1            0.000067322      0.000062368      main calls read_students
+2     100          0.000004954      0.000004954      main calls read_students calls average
+3     1            0.000316198      0.000185014      main calls sort_students
+4     2576         0.000131184      0.000131184      main calls sort_students calls swap
+5     1            0.000060718      0.000055125      main calls print_students
+6     100          0.000005593      0.000005593      main calls print_students calls letter
+7     1            0.000011969      0.000008548      main calls print_summary
+8     100          0.000003351      0.000003351      main calls print_summary calls letter
+9     1            0.000000070      0.000000070      main calls print_summary calls average

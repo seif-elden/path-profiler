@@ -1,0 +1,5 @@
+Program: grades.c, 15 runs each, fastest time in ms
+students   calls      original   gprof -pg   paths only   paths + log  log size
+500        61111      1.7        2.1         5.2          44.4         7.0 MB
+1000       249844     4.2        5.5         19.0         174.4        28.5 MB
+2000       991012     14.3       19.3        68.8         797.2        113.0 MB
